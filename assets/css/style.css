@@ -194,7 +194,7 @@ section{position:relative;z-index:2}
 .panel__year{font:900 clamp(70px,8vw,140px)/.85 var(--f-display);color:transparent;-webkit-text-stroke:1.5px var(--red-2)}
 .panel__kr{position:absolute;right:-10px;top:10px;font:900 clamp(80px,9vw,150px)/1 var(--f-kr);color:rgba(239,233,221,.04);pointer-events:none;writing-mode:vertical-rl}
 .panel--intro{width:clamp(320px,52vw,820px);border:0;background:none;padding-left:0;justify-content:center}
-.panel--intro .big-title{font-size:clamp(64px,9vw,160px)}
+.panel--intro .big-title{font-size:clamp(52px,7.8vw,140px)}
 .panel--intro p{margin-top:28px;font-size:clamp(16px,1.2vw,20px);max-width:44ch}
 .panel__arrow{font:900 60px/1 var(--f-display);color:var(--red-2);margin-top:24px;animation:nudge 1.6s var(--ease) infinite}
 @keyframes nudge{50%{transform:translateX(16px)}}
