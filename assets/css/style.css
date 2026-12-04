@@ -130,7 +130,7 @@ section{position:relative;z-index:2}
 .big-title{font:900 clamp(56px,10.5vw,190px)/.86 var(--f-display);text-transform:uppercase;letter-spacing:-.005em}
 .outline{color:transparent;-webkit-text-stroke:1.5px var(--paper)}
 .split{display:inline-block}
-.split .ch{display:inline-block;will-change:transform}
+.split .ch{display:inline-block}
 .split .w{display:inline-block;overflow:hidden;padding-bottom:.04em;vertical-align:top}
 .reveal-up{will-change:transform,opacity}
 .clip-reveal{overflow:hidden;position:relative}
@@ -244,11 +244,12 @@ section{position:relative;z-index:2}
 .ring{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
 .ring__item{
   position:absolute;width:var(--iw,260px);height:calc(var(--iw,260px) * 1.33);left:calc(var(--iw,260px) / -2);top:calc(var(--iw,260px) * -.665);
-  border-radius:8px;overflow:hidden;will-change:filter;
+  border-radius:8px;overflow:hidden;
   box-shadow:0 30px 60px -20px rgba(0,0,0,.7);
 }
 .ring__item img{width:100%;height:100%;object-fit:cover;pointer-events:none}
 .ring__item::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.75));}
+.ring__shade{position:absolute;inset:0;z-index:2;background:#000;opacity:0;pointer-events:none;will-change:opacity}
 .ring__item figcaption{position:absolute;left:16px;bottom:14px;z-index:1;font:800 22px/1 var(--f-display);text-transform:uppercase;letter-spacing:.04em}
 
 /* ---------- CINTURE ---------- */
@@ -256,7 +257,7 @@ section{position:relative;z-index:2}
 .cinture__pin{height:100vh;height:100svh;display:grid;grid-template-columns:1fr 1.1fr;align-items:center;padding:0 var(--pad);overflow:hidden}
 .cinture__lvl{margin-top:40px;font-size:14px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
 .cinture__lvl b{color:var(--paper);font:900 22px/1 var(--f-display)}
-.cinture__name{font:900 clamp(56px,8.5vw,170px)/.85 var(--f-display);white-space:nowrap;text-transform:uppercase;margin:16px 0 18px;min-height:1.7em;display:flex;align-items:flex-end}
+.cinture__name{font:900 clamp(56px,8.5vw,170px)/.85 var(--f-display);white-space:nowrap;text-transform:uppercase;margin:16px 0 18px;min-height:1.7em;display:flex;align-items:flex-end;column-gap:.22em}
 .cinture__name .ch{display:inline-block}
 .cinture__desc{font:400 clamp(22px,2vw,32px)/1.2 var(--f-serif);font-style:italic;color:var(--paper-2);max-width:26ch;min-height:2.6em}
 .cinture__dots{list-style:none;display:flex;gap:8px;margin-top:40px;flex-wrap:wrap}
@@ -413,3 +414,18 @@ section{position:relative;z-index:2}
 .panel--wide{width:auto;aspect-ratio:1050/849}
 .panel--wide img{transform:none}
 @media (max-width:768px){.panel--murale,.panel--wide{width:min(86vw,520px);height:auto}}
+
+/* ---------- ottimizzazioni dic 2026 ---------- */
+a,button,select,input,textarea,.tenet,.ring-stage{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--red-2);outline-offset:3px}
+@media (max-width:860px){
+  .galleria__head{padding-top:clamp(70px,9vh,96px);gap:10px 24px}
+  .galleria__hint{margin-left:0;width:100%}
+  .ring-stage{perspective:1100px;perspective-origin:50% 40%}
+  .ring__item figcaption{font-size:19px;left:14px;bottom:12px}
+}
+@media (max-width:560px){
+  .cinture__name{white-space:normal;flex-wrap:wrap;row-gap:0}
+  .cinture__dots{flex-wrap:nowrap;gap:5px;max-width:100%}
+  .cinture__dots li{flex:1 1 0;width:auto;min-width:0}
+}
