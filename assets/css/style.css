@@ -404,3 +404,12 @@ section{position:relative;z-index:2}
 .nav__area::after{display:none}
 .nav__area svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2}
 .nav__area:hover{border-color:var(--paper)}
+
+/* pannelli storia: murale Koguryo e foto di gruppo */
+.panel--murale{width:auto;aspect-ratio:1812/2048}
+.panel--murale figure{position:relative}
+.panel--murale img{transform:none}
+.panel--murale figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 14px 12px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#f1ece2;background:linear-gradient(180deg,transparent,rgba(0,0,0,.8))}
+.panel--wide{width:auto;aspect-ratio:1050/849}
+.panel--wide img{transform:none}
+@media (max-width:768px){.panel--murale,.panel--wide{width:min(86vw,520px);height:auto}}
