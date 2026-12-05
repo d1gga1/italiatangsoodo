@@ -61,7 +61,7 @@
         <div class="field"><textarea id="f-desc" rows="4" placeholder=" "></textarea><label for="f-desc">Descrizione / istruzioni</label></div>
         <div class="field"><input id="f-video" type="url" placeholder=" "><label for="f-video">Link video (YouTube “Non in elenco”, Vimeo, Google Drive)</label></div>
         <div class="row2">
-          <div class="field"><input id="f-file" placeholder=" "><label for="f-file">File allegato (nome in area/file/, es. forma-1.pdf)</label></div>
+          <div class="field"><input id="f-file" placeholder=" "><label for="f-file">File o video in area/file/ (es. forma-1.pdf, pyung-hwa-e-dan.mp4)</label></div>
           <div class="field"><input id="f-fname" placeholder=" "><label for="f-fname">Etichetta del file (facoltativa)</label></div>
         </div>
         <p class="form-error"></p>
@@ -137,7 +137,7 @@
     const list = S.lessons.slice().sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
     $('#items').innerHTML = list.length ? list.map((l) => `
       <div class="item" style="--belt:${(BELTS.find((b) => b[0] === l.belt) || BELTS[0])[1]}"><i></i>
-        <div class="grow"><b>${esc(l.title)}</b><small>${esc(l.category)} · ${l.belt === 'Tutte' ? 'tutte le cinture' : 'cintura ' + esc(l.belt)}${l.videoUrl ? ' · 🎬 video' : ''}${l.file ? ' · 📄 ' + esc(l.file.url) : ''}</small></div>
+        <div class="grow"><b>${esc(l.title)}</b><small>${esc(l.category)} · ${l.belt === 'Tutte' ? 'tutte le cinture' : 'cintura ' + esc(l.belt)}${l.videoUrl ? ' · 🎬 video' : ''}${l.file ? (/\.(mp4|webm|mov|m4v)$/i.test(l.file.url) ? ' · 🎬 ' : ' · 📄 ') + esc(l.file.url) : ''}</small></div>
         <button class="chip chip--ghost" data-edit="${esc(l.id)}">Modifica</button>
         <button class="chip chip--ghost" data-del="${esc(l.id)}">Elimina</button>
       </div>`).join('') : '<p class="muted">Nessuna lezione. Aggiungi la prima qui sopra.</p>';

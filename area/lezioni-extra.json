@@ -1,0 +1,17 @@
+{
+  "lessons": [
+    {
+      "id": "pyung-hwa-e-dan",
+      "createdAt": 1796461380000,
+      "title": "Pyung Hwa E Dan",
+      "category": "Hyung (forme)",
+      "belt": "Tutte",
+      "description": "Esecuzione completa della forma Pyung Hwa E Dan, dimostrata dal Maestro.",
+      "videoUrl": "",
+      "file": {
+        "url": "file/pyung-hwa-e-dan.mp4",
+        "name": "Video"
+      }
+    }
+  ]
+}

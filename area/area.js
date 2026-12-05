@@ -35,8 +35,15 @@
     gsap.fromTo('.login__medal img', { scale: .4, opacity: 0, rotateY: -540 }, { scale: 1, opacity: 1, rotateY: 0, duration: 2, ease: 'expo.out' });
     if (!touch) setTimeout(() => $('#l-user').focus(), 300);
   }
-  function showDash(data) {
-    state.lessons = (data.lessons || []).slice().sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+  // lezioni aggiunte senza passare dalla gestione (file in chiaro, unite a quelle cifrate)
+  async function extraLessons() {
+    try { const r = await fetch('lezioni-extra.json?t=' + Date.now(), { cache: 'no-store' }); return r.ok ? ((await r.json()).lessons || []) : []; }
+    catch { return []; }
+  }
+  async function showDash(data) {
+    const extra = await extraLessons();
+    const ids = new Set((data.lessons || []).map((l) => l.id));
+    state.lessons = [...(data.lessons || []), ...extra.filter((l) => !ids.has(l.id))].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
     $('#login').hidden = true;
     $('#dash').hidden = false;
     gsap.fromTo('.dash__title span', { yPercent: 100, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 1.2, stagger: .1, ease: 'expo.out' });
@@ -71,6 +78,8 @@
       const f = l.file && l.file.url ? l.file : null;
       const ext = f ? (f.url.split('.').pop() || '').toLowerCase() : '';
       const isImg = ['jpg', 'jpeg', 'png', 'webp'].includes(ext);
+      const isVid = ['mp4', 'webm', 'mov', 'm4v'].includes(ext);
+      const video = l.videoUrl || (isVid ? f.url : '');
       return `
       <article class="lesson" style="--belt:${beltColor(l.belt)}">
         <div class="lesson__glare"></div>
@@ -80,8 +89,8 @@
         ${l.description ? `<p>${esc(l.description)}</p>${l.description.length > 180 ? '<button class="more">Leggi tutto</button>' : ''}` : ''}
         ${l.createdAt ? `<span class="lesson__date">${fmtDate(l.createdAt)}</span>` : ''}
         <div class="lesson__btns">
-          ${l.videoUrl ? `<button class="lbtn lbtn--red" data-video="${esc(l.videoUrl)}" data-title="${esc(l.title)}">▶ Guarda il video</button>` : ''}
-          ${f ? `<a class="lbtn${l.videoUrl ? ' lbtn--ghost' : ''}" href="${esc(f.url)}" target="_blank" rel="noopener">${isImg ? '🖼 Apri immagine' : '📄 Apri ' + esc(f.name || ext.toUpperCase())}</a>` : ''}
+          ${video ? `<button class="lbtn lbtn--red" data-video="${esc(video)}" data-title="${esc(l.title)}">▶ Guarda il video</button>` : ''}
+          ${f && !(isVid && !l.videoUrl) ? `<a class="lbtn${video ? ' lbtn--ghost' : ''}" href="${esc(f.url)}" target="_blank" rel="noopener">${isImg ? '🖼 Apri immagine' : '📄 Apri ' + esc(f.name || ext.toUpperCase())}</a>` : ''}
         </div>
       </article>`;
     }).join('');
@@ -121,9 +130,12 @@
     return null;
   }
   function openVideo(u, title) {
-    const src = embedUrl(u);
-    if (!src) { window.open(u, '_blank', 'noopener'); return; }
-    $('#videoWrap').innerHTML = `<iframe src="${esc(src)}" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe>`;
+    const local = /\.(mp4|webm|mov|m4v)(\?|#|$)/i.test(u);
+    const src = local ? null : embedUrl(u);
+    if (!src && !local) { window.open(u, '_blank', 'noopener'); return; }
+    $('#videoWrap').innerHTML = local
+      ? `<video src="${esc(u)}" controls autoplay playsinline preload="metadata" controlslist="nodownload"></video>`
+      : `<iframe src="${esc(src)}" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe>`;
     $('#videoTitle').textContent = title;
     const m = $('#videoModal'); m.hidden = false;
     gsap.fromTo($('.modal__bg', m), { opacity: 0 }, { opacity: 1, duration: .4 });
@@ -145,7 +157,7 @@
       const res = await TSDCrypto.open($('#l-user').value, $('#l-pass').value);
       store.set(await TSDCrypto.exportKey(res.key));
       $('#l-pass').value = '';
-      showDash(res.data);
+      await showDash(res.data);
     } catch (ex) {
       err.textContent = ex.message;
       form.classList.remove('shake'); void form.offsetWidth; form.classList.add('shake');
@@ -160,7 +172,7 @@
     if (location.protocol === 'file:') { showLogin('Apri il sito online: da file locale l’area non può caricare le lezioni.'); return; }
     const saved = store.get();
     if (saved) {
-      try { showDash((await TSDCrypto.openWithKey(saved)).data); return; }
+      try { await showDash((await TSDCrypto.openWithKey(saved)).data); return; }
       catch { store.del(); } // password cambiata o file aggiornato con altra password
     }
     showLogin();
