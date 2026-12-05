@@ -15,7 +15,7 @@
 
   const $ = (s, c = document) => c.querySelector(s);
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const CATS = ['Hyung (forme)', 'Tecniche di base', 'Calci', 'Combattimento', 'Armi', 'Teoria & terminologia', 'Preparazione esami', 'Condizionamento', 'Generale'];
+  const CATS = ['Hand technique', 'Kicking technique', 'Self defense', 'Hyung (forme)', 'Armi', 'Teoria & terminologia', 'Preparazione esami', 'Generale'];
   const BELTS = [['Tutte','#8d857a'],['Bianca','#f3f0e8'],['Gialla','#f2c230'],['Arancione','#f07b1d'],['Verde','#2e9b4f'],['Blu','#2156c4'],['Marrone','#6b3e1e'],['Viola','#6a2c91'],['Rossa','#c8102e'],['Rossa I','#c8102e'],['Cho Dan Bo','#1d1d1f'],['Nera','#141414']];
   const VIDEO_EXT = ['mp4', 'webm', 'mov', 'm4v'];
 
@@ -270,6 +270,7 @@
     if (m) {
       const l = S.lessons.find((x) => x.id === m.dataset.edit); if (!l) return;
       resetForm(); S.edit = l.id;
+      if (l.category && !CATS.includes(l.category) && ![...$('#f-cat').options].some((o) => o.value === l.category)) $('#f-cat').insertAdjacentHTML('beforeend', `<option>${esc(l.category)}</option>`);
       $('#f-title').value = l.title || ''; $('#f-cat').value = l.category; $('#f-belt').value = l.belt; $('#f-desc').value = l.description || '';
       $('#f-video').value = l.videoUrl || '';
       showCur();

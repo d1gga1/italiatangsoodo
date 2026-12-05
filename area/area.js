@@ -8,7 +8,7 @@
   const touch = matchMedia('(hover: none)').matches;
   const KEY_STORE = 'tsd_area_key';
 
-  const CATEGORIES = ['Hyung (forme)', 'Tecniche di base', 'Calci', 'Combattimento', 'Armi', 'Teoria & terminologia', 'Preparazione esami', 'Condizionamento', 'Generale'];
+  const CATEGORIES = ['Hand technique', 'Kicking technique', 'Self defense', 'Hyung (forme)', 'Armi', 'Teoria & terminologia', 'Preparazione esami', 'Generale'];
   const BELTS = [
     ['Tutte', '#8d857a'], ['Bianca', '#f3f0e8'], ['Gialla', '#f2c230'], ['Arancione', '#f07b1d'], ['Verde', '#2e9b4f'],
     ['Blu', '#2156c4'], ['Marrone', '#6b3e1e'], ['Viola', '#6a2c91'], ['Rossa', '#c8102e'], ['Rossa I', '#c8102e'],
@@ -44,6 +44,7 @@
     const extra = await extraLessons();
     const ids = new Set((data.lessons || []).map((l) => l.id));
     state.lessons = [...(data.lessons || []), ...extra.filter((l) => !ids.has(l.id))].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+    buildFilters();
     $('#login').hidden = true;
     $('#dash').hidden = false;
     gsap.fromTo('.dash__title span', { yPercent: 100, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 1.2, stagger: .1, ease: 'expo.out' });
@@ -53,8 +54,11 @@
 
   /* ---------- filters ---------- */
   function buildFilters() {
-    $('#catFilters').innerHTML = ['Tutte', ...CATEGORIES].map((c) => `<button class="chip${c === state.cat ? ' on' : ''}" data-cat="${esc(c)}">${esc(c)}</button>`).join('');
+    // categorie standard + eventuali categorie vecchie ancora usate da qualche lezione
+    const cats = [...CATEGORIES, ...new Set(state.lessons.map((l) => l.category).filter((c) => c && !CATEGORIES.includes(c)))];
+    $('#catFilters').innerHTML = ['Tutte', ...cats].map((c) => `<button class="chip${c === state.cat ? ' on' : ''}" data-cat="${esc(c)}">${esc(c)}</button>`).join('');
     $('#beltFilter').innerHTML = BELTS.map(([b]) => `<option value="${esc(b)}">${b === 'Tutte' ? 'Tutte le cinture' : 'Cintura ' + esc(b)}</option>`).join('');
+    $('#beltFilter').value = state.belt;
   }
   $('#catFilters').addEventListener('click', (e) => {
     const b = e.target.closest('[data-cat]'); if (!b) return;
