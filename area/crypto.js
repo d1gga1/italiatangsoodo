@@ -49,5 +49,10 @@
     const key = await deriveKey(user, pass, salt);
     return { key, salt: b64(salt), file: await encryptWith(key, salt, obj) };
   }
-  window.TSDCrypto = { open, openWithKey, exportKey, encryptWith, create };
+  // apre un file cifrato qualsiasi (già scaricato) con nome utente + password
+  async function openFile(user, pass, file) {
+    const key = await deriveKey(user, pass, unb64(file.salt));
+    return { key, salt: file.salt, data: await decryptWith(key, file) };
+  }
+  window.TSDCrypto = { open, openWithKey, exportKey, importKey, encryptWith, decryptWith, create, openFile, fetchFile };
 })();
