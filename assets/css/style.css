@@ -467,3 +467,7 @@ a,button,select,input,textarea,.tenet,.ring-stage{-webkit-tap-highlight-color:tr
   .mz-grid .mz--P{grid-column:span 1!important;grid-row:span 2!important}
 }
 @media (max-width:420px){.hero__eyebrow{letter-spacing:.08em;font-size:12px}}
+/* niente scorrimento laterale anche sui browser che non supportano overflow-x:clip (iOS < 16) */
+@supports not (overflow-x:clip){html,body{overflow-x:hidden}}
+body{max-width:100%}
+.hero__title{max-width:100%;overflow-wrap:normal}
